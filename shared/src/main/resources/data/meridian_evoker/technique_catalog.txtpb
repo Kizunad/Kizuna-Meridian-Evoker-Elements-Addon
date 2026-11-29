@@ -374,7 +374,7 @@ definitions {
       attribute: "meridian:water"
       phase: FREE
       matching: ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 0.3 unit: QI }
+      amount { value: 0.15 unit: QI }
       distribution: BY_BALANCE
     }
     work {
@@ -1467,7 +1467,7 @@ definitions {
       attribute: "meridian:metal"
       phase: GAS
       matching: ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 0.6 unit: QI }
+      amount { value: 0.4 unit: QI }
       distribution: BY_BALANCE
     }
     work {
@@ -1571,7 +1571,7 @@ definitions {
       attribute: "meridian:earth"
       phase: GAS
       matching: ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 0.6 unit: QI }
+      amount { value: 0.4 unit: QI }
       distribution: BY_BALANCE
     }
     work {
@@ -1676,7 +1676,7 @@ definitions {
       attribute: "meridian:fire"
       phase: GAS
       matching: ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 0.6 unit: QI }
+      amount { value: 0.4 unit: QI }
       distribution: BY_BALANCE
     }
     work {
@@ -1796,7 +1796,7 @@ definitions {
       attribute: "meridian:water"
       phase: GAS
       matching: ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 0.6 unit: QI }
+      amount { value: 0.2 unit: QI }
       distribution: BY_BALANCE
     }
     work {
@@ -1915,7 +1915,7 @@ definitions {
       attribute: "meridian:wood"
       phase: GAS
       matching: ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 0.6 unit: QI }
+      amount { value: 0.4 unit: QI }
       distribution: BY_BALANCE
     }
     work {

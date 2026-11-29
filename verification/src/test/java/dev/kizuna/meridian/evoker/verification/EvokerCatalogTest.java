@@ -57,7 +57,9 @@ public final class EvokerCatalogTest {
     private static final int REFINE_BREATHS = 6;
     private static final int SOUNDS_PER_BREATH = 3;
     private static final double INFUSE_MOVEMENT = 0.4;
-    private static final double INFUSE_QI = 0.6;
+    /** 中卷附伤收的本行真元；水行最难攒，比其余四行再低一档。 */
+    private static final Map<String, Double> INFUSE_QI = Map.of(
+            "metal", 0.4, "earth", 0.4, "fire", 0.4, "water", 0.2, "wood", 0.4);
     private static final long INFUSE_WARMUP_MILLIS = 2_000;
     private static final long INFUSE_RECOVERY_MILLIS = 1_050;
     private static final long INFUSE_COOLDOWN_MILLIS = 17_000;
@@ -105,7 +107,7 @@ public final class EvokerCatalogTest {
             "meridian_evoker:fire_heart",
             new Strengthen("fire", Realm.TRUE_QI, 1, "human:arm_muscle", 0.4, 20, 1.5, 16_500),
             "meridian_evoker:water_return",
-            new Strengthen("water", Realm.TRUE_QI, 2, "human:leg_muscle", 0.3, 10, 2, 18_000),
+            new Strengthen("water", Realm.TRUE_QI, 2, "human:leg_muscle", 0.15, 10, 2, 18_000),
             "meridian_evoker:wood_sinew",
             new Strengthen("wood", Realm.ESSENCE_TRANSFORMATION, 1, "human:leg_muscle", 0.3, 12, 2, 22_500));
 
@@ -176,7 +178,8 @@ public final class EvokerCatalogTest {
             assertEquals(QiPhase.GAS, qi.getPhase());
             assertEquals(QiCostMatching.ATTRIBUTE_AT_LEAST_PHASE, qi.getMatching());
             assertEquals(QiDistribution.BY_BALANCE, qi.getDistribution());
-            assertEquals(INFUSE_QI, qi.getAmount().getValue(), TOLERANCE);
+            double expectedQi = INFUSE_QI.get(expected.element());
+            assertEquals(expectedQi, qi.getAmount().getValue(), TOLERANCE);
             assertWork(definition.getCost().getWork(0), expected.watts(), expected.seconds());
             CastPhases phases = definition.getPhases();
             assertEquals(INFUSE_WARMUP_MILLIS, phases.getWarmupMillis());

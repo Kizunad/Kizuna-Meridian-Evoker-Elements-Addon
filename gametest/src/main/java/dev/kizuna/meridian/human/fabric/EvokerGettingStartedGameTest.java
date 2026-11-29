@@ -21,7 +21,7 @@ import org.slf4j.Logger;
  * 收势后 1 s 放强身被拒「没有余力」，歇到第 8 s 能放。心、肾只有气态配方：真炁以后吐纳直接出气态真元，
  * 只开自动吐纳四分钟就炼得出火、水行，三分钟时火行只比心火所需多一成上下；用 qi set 补气态真元是不等吐纳的快路径。生存路径不清空经脉：
  * 游炁吐纳攒下的游离态留在各脉，中焦突破后接着开自动周天把它炼成气态，同时真炁吐纳；心经几分钟就够，
- * 肾经离肺经最远，吐纳二十二分钟时六次实测肾炼出水行 0.28–0.47，有一次不够归水的 0.3，这里吐纳二十六分钟。
+ * 肾经离肺经最远，吐纳二十二分钟时六次实测肾炼出水行 0.28–0.47，都够归水的 0.15；这里吐纳二十六分钟，留足余量。
  */
 public final class EvokerGettingStartedGameTest {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -41,7 +41,7 @@ public final class EvokerGettingStartedGameTest {
     private static final int KIDNEY_START_TICKS = BREATHING_TICKS + RESTED_TICKS + CAST_GAP_TICKS;
     private static final int BREATHING_TIMEOUT = KIDNEY_START_TICKS + RESTED_TICKS + 2 * SECOND;
     private static final double FIRE_HEART_COST = 0.4;
-    private static final double WATER_RETURN_COST = 0.3;
+    private static final double WATER_RETURN_COST = 0.15;
     private static final String SPRINT = "tick sprint " + BREATHING_TIMEOUT;
     private static final int HISTORY_CLEAR_TICKS = RESTED_TICKS;
     private static final int HISTORY_LANDED_TICKS = HISTORY_CLEAR_TICKS + 10 * SECOND;
