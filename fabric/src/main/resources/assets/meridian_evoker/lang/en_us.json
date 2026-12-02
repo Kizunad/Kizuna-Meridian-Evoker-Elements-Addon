@@ -94,5 +94,13 @@
   "effect.meridian_evoker.fire_burn": "Fire Burn",
   "effect.meridian_evoker.water_frost": "Water Frost",
   "effect.meridian_evoker.wood_thunder": "Wood Thunder",
-  "status_group.meridian_evoker.infusion": "Infusions"
+  "status_group.meridian_evoker.infusion": "Infusions",
+  "technique.meridian_evoker.nourish.studied.1": "An old physician left this Nourish scroll to mend inner hurts and root one's vitality.",
+  "technique.meridian_evoker.nourish.studied.2": "Breath cycles through my organs, warming heart and lungs while soaking arms and sinews.",
+  "technique.meridian_evoker.nourish.studied.3": "I once ground sinew alone; now I see the five elements nourish strength from within.",
+  "technique.meridian_evoker.nourish.studied.4": "With each breath, liver wood eases and kidney water returns home, leaving no stiffness behind.",
+  "technique.meridian_evoker.infuse.studied.1": "Left by an old sect that tempered blades, its ink still holds a breath of steel, frost, and fire.",
+  "technique.meridian_evoker.infuse.studied.2": "Qi clings to my hands; every motion stirs keen metal, bitter frost, and coiled thunderfire.",
+  "technique.meridian_evoker.infuse.studied.3": "Now I know the art of infusing form—the weight of quaking earth and bite of flame obey a thought.",
+  "technique.meridian_evoker.infuse.studied.4": "My breath now infuses anything at will, summoning wood-born thunder and water-born frost at a touch."
 }

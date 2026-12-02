@@ -94,5 +94,13 @@
   "effect.meridian_evoker.fire_burn": "灼火",
   "effect.meridian_evoker.water_frost": "寒水",
   "effect.meridian_evoker.wood_thunder": "惊雷",
-  "status_group.meridian_evoker.infusion": "附行"
+  "status_group.meridian_evoker.infusion": "附行",
+  "technique.meridian_evoker.nourish.studied.1": "这卷养字诀传自老药师，原是调理内伤、培元固本的法门。",
+  "technique.meridian_evoker.nourish.studied.2": "气息在五脏间轮转，肺润心暖，连臂膀筋骨都像浸在温水里。",
+  "technique.meridian_evoker.nourish.studied.3": "往日只知苦熬筋骨，如今才懂五行相生相养，内里实了，气力自长。",
+  "technique.meridian_evoker.nourish.studied.4": "吐纳间肝木舒展、肾水归元，浑身上下再无滞涩之感。",
+  "technique.meridian_evoker.infuse.studied.1": "此卷乃古宗淬兵所留，墨迹间尚余金石霜火之气。",
+  "technique.meridian_evoker.infuse.studied.2": "真气附于指掌，举手间便觉锐金寒霜与雷火暗涌。",
+  "technique.meridian_evoker.infuse.studied.3": "练成方知以气附形之妙，山震之沉与灼炎之烈皆在念间。",
+  "technique.meridian_evoker.infuse.studied.4": "如今内息随念附物，木雷破空、水霜凝寒皆能信手拈来。"
 }
