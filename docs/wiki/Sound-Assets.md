@@ -97,10 +97,22 @@
 
 ## 状态图标
 
-`assets/meridian_evoker/textures/mob_effect/` 下的五张 18 × 18 RGBA 图标是占位素材，
-经 CPA（`cliproxy` 后端）用 `gpt-image-2.5-sunburst` 生成 1024 × 1024 原稿，
-再最近邻缩到 18 × 18、透明度以 128 为界二值化、无抖动 12 色调色板。
+`assets/meridian_evoker/textures/mob_effect/` 下十张 18 × 18 RGBA 图标（五行本式五张、中卷「附」五式的附行五张）是正式图标，
+12-04 复用普查后整批重画：CPA（`cliproxy` 后端）`gpt-image-2.5-sunburst` 出 1024 × 1024 原稿，
+提示词只让画一个大块主体，并按五行定色、同一行内用不同的形：
 
-中卷「附」五式的附行图标（`metal_edge`、`earth_quake`、`fire_burn`、`water_frost`、`wood_thunder`）来源相同，也是占位素材。
-提示词只让画一个大块的主体（刃尖、裂石、火苗、冰棱、电光），细线和小零件缩到 18 × 18 会糊。
-后处理多一步：先按不透明的范围裁紧、补成正方形，再最近邻缩小，其余同上。
+| 状态 | 主体 | 主色 |
+|---|---|---|
+| `metal_arms` | 银白金属护臂包着的拳 | 银白 |
+| `metal_edge` | 带星芒的刃口 | 银白、钢蓝 |
+| `wood_sinew` | 绷直的青藤筋 | 青绿 |
+| `wood_thunder` | 被黄色电光劈中的树枝 | 青绿、黄 |
+| `water_return` | 向内卷回成环的水浪 | 蓝 |
+| `water_frost` | 冰晶簇 | 浅蓝、白 |
+| `fire_heart` | 裹着火焰的心脏 | 赤红、橙 |
+| `fire_burn` | 一团斜燃的火苗带火星 | 橙红、黄 |
+| `earth_legs` | 扎根的双靴 | 赭褐 |
+| `earth_quake` | 裂开的地块带飞石 | 赭褐 |
+
+后处理：去底色、按不透明范围裁紧补成正方形、盒式缩小到 18 × 18、透明度以 128 为界二值化、无抖动 12 色调色板。
+原稿与提示词在 `~/Code/Kizuna-remote-session/handoff/i5-c4-c8-work/reuse-art/`（`prompts/evoker_*.txt`、`raw/evoker_*.png`）。
