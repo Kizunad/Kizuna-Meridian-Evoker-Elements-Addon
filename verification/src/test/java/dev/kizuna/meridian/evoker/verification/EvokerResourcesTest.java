@@ -7,6 +7,7 @@ import dev.kizuna.meridian.technique.protocol.pb.TechniqueMessages.ElementalInfu
 import dev.kizuna.meridian.technique.protocol.pb.TechniqueMessages.TechniqueCatalog;
 import dev.kizuna.meridian.technique.protocol.pb.TechniqueMessages.TechniqueDefinition;
 import dev.kizuna.meridian.technique.protocol.pb.TechniqueMessages.TechniqueEffect;
+import dev.kizuna.meridian.technique.server.TechniqueScrollCatalog;
 import org.junit.Test;
 
 import javax.imageio.ImageIO;
@@ -65,13 +66,16 @@ public final class EvokerResourcesTest {
 
     @Test
     public void namesAndStatusIconsCoverTheCatalog() throws IOException {
-        // 书、卷、式名都有中英条目；每个状态增益有效果名和 18×18 的原版状态图标。
+        // 书、卷、卷轴物品、式名都有中英条目；每个状态增益有效果名和 18×18 的原版状态图标。
         TechniqueCatalog catalog = EvokerContent.catalog();
         catalog.getBooksList().forEach(book -> assertLanguageKey("book." + translationPath(book.getId())));
         catalog.getVolumesList().forEach(volume -> assertLanguageKey("volume." + translationPath(volume.getId())));
         for (TechniqueDefinition definition : catalog.getDefinitionsList()) {
             assertLanguageKey("technique." + translationPath(definition.getId()));
         }
+        // 每卷的卷轴物品也要有中英名字；缺了英文客户端就显示目录里的中文名。
+        catalog.getVolumesList().stream().filter(TechniqueScrollCatalog::hasScrollItem)
+                .forEach(volume -> assertLanguageKey("item." + translationPath(volume.getId()) + "_scroll"));
         Set<String> statuses = statusIds(catalog);
         assertFalse(statuses.isEmpty());
         for (String status : statuses) {

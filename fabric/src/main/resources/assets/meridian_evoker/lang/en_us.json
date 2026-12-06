@@ -42,6 +42,8 @@
   "book.meridian_evoker.five_organs": "Five Organs Canon",
   "volume.meridian_evoker.nourish": "Nourish",
   "volume.meridian_evoker.infuse": "Infuse",
+  "item.meridian_evoker.nourish_scroll": "Five Organs Canon·Nourish",
+  "item.meridian_evoker.infuse_scroll": "Five Organs Canon·Infuse",
   "technique.meridian_evoker.metal_arms": "Metal Arms",
   "technique.meridian_evoker.metal_arms.note": "refine Metal qi with Lung Refining first; arm strength rises",
   "technique.meridian_evoker.earth_legs": "Rooted Earth",

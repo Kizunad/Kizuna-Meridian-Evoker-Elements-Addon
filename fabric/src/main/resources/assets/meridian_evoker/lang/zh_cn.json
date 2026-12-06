@@ -42,6 +42,8 @@
   "book.meridian_evoker.five_organs": "五脏诀",
   "volume.meridian_evoker.nourish": "养",
   "volume.meridian_evoker.infuse": "附",
+  "item.meridian_evoker.nourish_scroll": "五脏诀·养",
+  "item.meridian_evoker.infuse_scroll": "五脏诀·附",
   "technique.meridian_evoker.metal_arms": "金臂",
   "technique.meridian_evoker.metal_arms.note": "要先用肺炼炼出金行真元，两臂力量渐增",
   "technique.meridian_evoker.earth_legs": "厚土",
