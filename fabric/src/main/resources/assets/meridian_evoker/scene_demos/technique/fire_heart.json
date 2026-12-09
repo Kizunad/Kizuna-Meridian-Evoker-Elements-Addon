@@ -1,0 +1,186 @@
+{
+  "title": "technique.meridian_evoker.fire_heart",
+  "camera": {
+    "yaw": 22,
+    "pitch": 12,
+    "zoom": 1.35,
+    "focus": [
+      2.5,
+      1.6,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        2.5,
+        1,
+        1.5
+      ],
+      "yaw": -90
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_evoker.fire_heart.stance",
+      "ticks": 30,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.meridian_combat.stance",
+          "label": "key.meridian_combat.stance",
+          "press_at": 0.5
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "evoker_fire_heart",
+          "progress": [
+            0,
+            0
+          ],
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_evoker.fire_heart.press",
+      "ticks": 92,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.109
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "evoker_fire_heart",
+          "progress": [
+            0,
+            0.825
+          ],
+          "from": 0.109,
+          "to": 0.826
+        },
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_evoker.fire_heart.label.effect",
+          "from": 0.5
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            2.5,
+            2.2,
+            1.5
+          ],
+          "spread": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "count": 8,
+          "from": 0.5,
+          "to": 0.587
+        }
+      ],
+      "detail": "demo.meridian_evoker.fire_heart.press.detail"
+    },
+    {
+      "text": "demo.meridian_evoker.fire_heart.note",
+      "ticks": 50,
+      "actions": [],
+      "detail": "demo.meridian_evoker.fire_heart.note.detail"
+    }
+  ]
+}

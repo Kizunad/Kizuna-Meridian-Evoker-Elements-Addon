@@ -1,0 +1,186 @@
+{
+  "title": "technique.meridian_evoker.earth_legs",
+  "camera": {
+    "yaw": 22,
+    "pitch": 12,
+    "zoom": 1.35,
+    "focus": [
+      2.5,
+      1.6,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        2.5,
+        1,
+        1.5
+      ],
+      "yaw": -90
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_evoker.earth_legs.stance",
+      "ticks": 30,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.meridian_combat.stance",
+          "label": "key.meridian_combat.stance",
+          "press_at": 0.5
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "evoker_earth_legs",
+          "progress": [
+            0,
+            0
+          ],
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_evoker.earth_legs.press",
+      "ticks": 130,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.077
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "evoker_earth_legs",
+          "progress": [
+            0,
+            0.867
+          ],
+          "from": 0.077,
+          "to": 0.877
+        },
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_evoker.earth_legs.label.effect",
+          "from": 0.569
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            2.5,
+            2.2,
+            1.5
+          ],
+          "spread": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "count": 8,
+          "from": 0.569,
+          "to": 0.631
+        }
+      ],
+      "detail": "demo.meridian_evoker.earth_legs.press.detail"
+    },
+    {
+      "text": "demo.meridian_evoker.earth_legs.note",
+      "ticks": 50,
+      "actions": [],
+      "detail": "demo.meridian_evoker.earth_legs.note.detail"
+    }
+  ]
+}

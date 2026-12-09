@@ -122,3 +122,13 @@ Human 在施放者位置按「玩家」类别播放。事件表和素材来源�
   `EvokerPresentationGameTest` 逐式核对 PA 剪辑的长度与效果帧，并核对玩家起手即收到 START、收势结束才收到 STOP。
 - `EvokerLoreTextTest` 按相克顺序算出《附》五式各克谁、被谁克，核对正文里两句都对得上，
   并在全书十五式正文里找机制说法和英文字母。
+
+## 功法谱里的立体示范
+
+学会的卷在功法谱里，每式简介下面多一行「示范」，点开是一小段会动的画面：假人把这一式使一遍，标出按哪个键、什么时候出手、够得着多远。本包有示范的式：厚土（`earth_legs`）、震土（`earth_quake`）、灼火（`fire_burn`）、心火（`fire_heart`）、金臂（`metal_arms`）、锐金（`metal_edge`）、心炼（`refine_heart`）、肾炼（`refine_kidney`）、肝炼（`refine_liver`）、肺炼（`refine_lung`）、脾炼（`refine_spleen`）、寒水（`water_frost`）、归水（`water_return`）、舒筋（`wood_sinew`）、惊雷（`wood_thunder`）。
+
+- 数据在 `assets/meridian_evoker/scene_demos/technique/<式名>.json`，每步的字是语言文件里的 `demo.meridian_evoker.<式名>.*`，中英文各一份；格式见界面框架 wiki 的 Scene-Demos。
+- 按键写 `$technique_key`，键下面的字写 `$technique_slot`：功法谱放的时候换成这一式所在槽位的键和「第 N 槽」，没装进槽时只写「这一式的槽位」。步骤文字里的 `%s` 也按同样的说法填。
+- 出手时刻、距离、冷却是照 `technique_catalog.txtpb` 写的。改了目录里这些数，示范里的时刻和文字要跟着改。
+- 假人的动作用 `player_animation` 驱动，播 Kizuna Players Animation 里这一式的动作。
+- 本包不依赖界面框架和功法谱；没装它们时这些文件没人读，不影响别的。
