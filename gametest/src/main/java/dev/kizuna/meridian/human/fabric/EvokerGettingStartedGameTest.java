@@ -85,7 +85,7 @@ public final class EvokerGettingStartedGameTest {
             EvokerTestPlayer.later(context, TOO_SOON_TICKS, List.of(fixture), () -> {
                 double metal = EvokerTestPlayer.attributeQi(fixture.settled(), Qi.QiAttribute.METAL);
                 context.assertTrue(Math.abs(metal - LUNG_YIELD) < TOLERANCE, "一遍肺炼的金行产量不符：" + metal);
-                assertTired(context, fixture.cast("metal_arms"), "左肺没有余力：要 10 W × 2 s");
+                assertTired(context, fixture.cast("metal_arms"), "左肺耐力不足：每秒需 10，持续 2 秒");
             });
             EvokerTestPlayer.later(context, RESTED_TICKS, List.of(fixture), () -> {
                 var arms = fixture.cast("metal_arms");
@@ -98,13 +98,13 @@ public final class EvokerGettingStartedGameTest {
     @GameTest(maxTicks = TIMEOUT)
     public void fireHeartAfterHeartRefineOnGasQi(GameTestHelper context) {
         // 改境界到真炁、补气态真元后心炼：收势后 1 s 心脏没有余力，第 8 s 放得出心火。
-        strengthenAfterGasRefine(context, "refine_heart", "fire_heart", "心脏没有余力：要 20 W × 1.5 s");
+        strengthenAfterGasRefine(context, "refine_heart", "fire_heart", "心脏耐力不足：每秒需 20，持续 1.5 秒");
     }
 
     @GameTest(maxTicks = TIMEOUT)
     public void waterReturnAfterKidneyRefineOnGasQi(GameTestHelper context) {
         // 同上，肾炼后歇过放归水。
-        strengthenAfterGasRefine(context, "refine_kidney", "water_return", "左肾没有余力：要 10 W × 2 s");
+        strengthenAfterGasRefine(context, "refine_kidney", "water_return", "左肾耐力不足：每秒需 10，持续 2 秒");
     }
 
     @GameTest(maxTicks = TIMEOUT)
@@ -191,7 +191,7 @@ public final class EvokerGettingStartedGameTest {
                 .filter(qi -> qi.phase() == Qi.QiPhase.FREE)
                 .mapToDouble(Qi::amount)
                 .sum();
-        LOGGER.info("{}：在途 {} 批，其中游离态 {} 元", moment, body.transits().size(), freeInTransit);
+        LOGGER.info("{}：在途 {} 批，其中游离态 {} 真元", moment, body.transits().size(), freeInTransit);
         logQi(moment, body);
     }
 
@@ -232,7 +232,7 @@ public final class EvokerGettingStartedGameTest {
         var state = HumanCultivation.state(body);
         context.assertTrue(state.getRunning(), "自动周天没有开起来：" + state.getReason());
         double overwritten = phaseQi(body, List.of(CANDIDATE_MERIDIAN), Qi.QiPhase.FREE);
-        LOGGER.info("生存路径：左胃经被候选覆盖掉的游离态 {} 元", overwritten);
+        LOGGER.info("生存路径：左胃经被候选覆盖掉的游离态 {} 真元", overwritten);
         run(context, fixture, SET_CANDIDATES);
     }
 

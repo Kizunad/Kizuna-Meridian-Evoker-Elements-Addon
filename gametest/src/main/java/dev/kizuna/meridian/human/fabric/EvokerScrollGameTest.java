@@ -17,6 +17,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -113,7 +114,13 @@ public final class EvokerScrollGameTest {
             var lines = new ArrayList<String>();
             ItemStack stack = new ItemStack(scrollItem());
             stack.getItem().appendHoverText(stack, Item.TooltipContext.of(context.getLevel()), TooltipDisplay.DEFAULT,
-                    line -> lines.add(line.getString()), TooltipFlag.NORMAL);
+                    line -> {
+                        // 功法卷轴会在某一式后面另起「需先开通经脉」的行，数十式行数时不算它。
+                        if (!(line.getContents() instanceof TranslatableContents translated
+                                && translated.getKey().equals("tooltip.meridian_technique.scroll.requires_opened"))) {
+                            lines.add(line.getString());
+                        }
+                    }, TooltipFlag.NORMAL);
             System.out.println("[五脏诀卷轴提示] " + lines);
             context.assertTrue(lines.size() == TECHNIQUE_LINES + 1, "卷轴提示不是十式各一行再加一行学法：" + lines);
             assertLine(context, lines, "游炁，金行真元 0.3");
