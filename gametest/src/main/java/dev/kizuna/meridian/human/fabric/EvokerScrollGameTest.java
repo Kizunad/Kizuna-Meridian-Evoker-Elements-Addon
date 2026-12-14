@@ -110,6 +110,7 @@ public final class EvokerScrollGameTest {
     @GameTest(maxTicks = TIMEOUT)
     public void scrollTooltipListsRealmAndCostOfEveryTechnique(GameTestHelper context) {
         // 卷轴提示每式一行，末尾再有一行讲怎么学；境界与费用读生产目录，炼元五式写不耗真元。
+        // 服务端测试取 en_us，数值行按语言键出英文。
         EvokerTestPlayer.ready(context, fixture -> {
             var lines = new ArrayList<String>();
             ItemStack stack = new ItemStack(scrollItem());
@@ -123,10 +124,10 @@ public final class EvokerScrollGameTest {
                     }, TooltipFlag.NORMAL);
             System.out.println("[五脏诀卷轴提示] " + lines);
             context.assertTrue(lines.size() == TECHNIQUE_LINES + 1, "卷轴提示不是十式各一行再加一行学法：" + lines);
-            assertLine(context, lines, "游炁，金行真元 0.3");
-            assertLine(context, lines, "真炁，火行真元");
-            assertLine(context, lines, "化元，木行真元");
-            assertLine(context, lines, "游炁，不耗真元");
+            assertLine(context, lines, "Wandering Qi, Metal qi 0.3");
+            assertLine(context, lines, "True Qi, Fire qi");
+            assertLine(context, lines, "Essence Transformation, Wood qi");
+            assertLine(context, lines, "Wandering Qi, no qi cost");
             EvokerTestPlayer.finish(context, List.of(fixture));
         });
     }
@@ -205,7 +206,7 @@ public final class EvokerScrollGameTest {
 
     private static void assertLine(GameTestHelper context, List<String> lines, String fragment) {
         // 至少一行写着这段境界与费用。
-        context.assertTrue(lines.stream().anyMatch(line -> line.contains("：" + fragment)),
+        context.assertTrue(lines.stream().anyMatch(line -> line.contains(": " + fragment)),
                 "卷轴提示缺「" + fragment + "」：" + lines);
     }
 
