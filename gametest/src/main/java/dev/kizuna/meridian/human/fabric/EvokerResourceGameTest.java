@@ -58,12 +58,13 @@ public final class EvokerResourceGameTest {
     }
 
     private static void assertTarget(GameTestHelper context, ModContainer mod, String event, JsonObject sound) {
-        // 原版目标必须在注册表里；本仓录音按 Minecraft 规则落在 sounds/<路径>.ogg。
+        // 原版和通用音效库的目标必须在注册表里；本仓录音按 Minecraft 规则落在 sounds/<路径>.ogg。
         Identifier id = Identifier.parse(sound.get("name").getAsString());
         if (sound.has("type")) {
             context.assertTrue(sound.get("type").getAsString().equals("event")
-                    && id.getNamespace().equals("minecraft") && BuiltInRegistries.SOUND_EVENT.containsKey(id),
-                    "没有对应的原版声音：" + event + " → " + id);
+                    && List.of("minecraft", "meridian_sounds").contains(id.getNamespace())
+                    && BuiltInRegistries.SOUND_EVENT.containsKey(id),
+                    "没有登记这个声音：" + event + " → " + id);
             return;
         }
         String file = ASSETS + "sounds/" + id.getPath() + ".ogg";

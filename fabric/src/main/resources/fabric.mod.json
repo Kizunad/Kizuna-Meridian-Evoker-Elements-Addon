@@ -21,6 +21,7 @@
     "meridian_technique": "*",
     "meridian_progression": "*",
     "meridian_human_host": "*",
-    "meridian_vanilla_damage": "*"
+    "meridian_vanilla_damage": "*",
+    "meridian_sounds": "*"
   }
 }

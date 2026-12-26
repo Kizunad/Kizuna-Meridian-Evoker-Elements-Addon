@@ -49,7 +49,7 @@ public final class EvokerResourcesTest {
 
     @Test
     public void everyCatalogSoundResolvesWithSubtitles() throws IOException {
-        // 目录只写本仓事件；每个事件在 sounds.json 里指向原版事件或本仓 OGG，并带中英字幕。
+        // 目录只写本仓事件；每个事件在 sounds.json 里指向原版事件、通用音效库的事件或本仓 OGG，并带中英字幕。
         JsonObject sounds = json(ASSETS + "sounds.json");
         Set<String> used = soundEvents(EvokerContent.catalog());
         assertEquals(used, new TreeSet<>(sounds.keySet()));
@@ -156,11 +156,11 @@ public final class EvokerResourcesTest {
     }
 
     private static void assertSoundTarget(String event, JsonObject sound) {
-        // 原版事件必须写 type=event；本仓文件按 Minecraft 规则落在 sounds/<路径>.ogg。
+        // 原版事件和通用音效库的事件必须写 type=event；本仓文件按 Minecraft 规则落在 sounds/<路径>.ogg。
         String name = sound.get("name").getAsString();
         if (sound.has("type")) {
             assertEquals(event, "event", sound.get("type").getAsString());
-            assertTrue(event, name.startsWith("minecraft:"));
+            assertTrue(event, name.startsWith("minecraft:") || name.startsWith("meridian_sounds:"));
             return;
         }
         assertTrue(event, name.startsWith(PREFIX));

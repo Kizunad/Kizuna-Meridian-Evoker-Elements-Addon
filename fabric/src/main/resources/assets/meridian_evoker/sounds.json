@@ -326,7 +326,7 @@
     "subtitle": "subtitles.meridian_evoker.hit.fire",
     "sounds": [
       {
-        "name": "minecraft:entity.generic.burn",
+        "name": "meridian_sounds:qi.element.fire",
         "type": "event"
       }
     ]
@@ -335,7 +335,7 @@
     "subtitle": "subtitles.meridian_evoker.hit.water",
     "sounds": [
       {
-        "name": "minecraft:entity.player.hurt_freeze",
+        "name": "meridian_sounds:qi.element.ice",
         "type": "event"
       }
     ]
@@ -344,7 +344,7 @@
     "subtitle": "subtitles.meridian_evoker.hit.wood",
     "sounds": [
       {
-        "name": "minecraft:entity.lightning_bolt.impact",
+        "name": "meridian_sounds:qi.element.thunder",
         "type": "event"
       }
     ]
